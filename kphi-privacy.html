@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CommonLogix Privacy Policy - Our commitment to privacy-first, offline-first software." />
+  <title>K-Phi Privacy Policy | CommonLogix</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-darker: #0a0a0a;
+      --text-white: #ffffff;
+      --text-light: #e8e8e8;
+      --accent-orange: #ff6b35;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.10);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      padding: 16px 32px;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .logo-text { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .logo-text .reg { font-size: 10px; vertical-align: super; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--accent-orange); }
+
+    main {
+      margin-top: 80px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 60px 40px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .last-updated {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .policy-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      border-radius: 999px;
+      color: var(--text-light);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-orange);
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      color: var(--accent-orange);
+    }
+
+    p {
+      color: var(--text-light);
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 24px;
+      color: var(--text-light);
+    }
+
+    li {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent-orange);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .callout {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0 24px;
+    }
+
+    .callout strong {
+      color: var(--text-white);
+    }
+
+    footer {
+      background: var(--bg-darker);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 60px 40px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .footer-content { max-width: 1200px; margin: 0 auto; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+
+    .social-links a:hover { color: var(--accent-orange); }
+
+    .footer-bottom {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-legal-links {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal-links a {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+    }
+
+    .footer-legal-links a:hover {
+      color: var(--accent-orange);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      .nav-links { display: none; }
+      main { padding: 40px 20px; margin-top: 60px; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo-container">
+        <img src="logo.png" alt="CommonLogix" style="width: 40px; height: 40px; border-radius: 4px;">
+        <div class="logo-text">
+          CommonLogix<span class="reg">®</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>K-Phi Privacy Policy</h1>
+    <p class="last-updated">Last updated: November 20, 2026</p>
+
+    <div class="policy-badges" aria-label="Privacy highlights">
+      <span class="badge"><span class="badge-dot"></span>No servers</span>
+      <span class="badge"><span class="badge-dot"></span>No account</span>
+      <span class="badge"><span class="badge-dot"></span>No ads or tracking</span>
+      <span class="badge"><span class="badge-dot"></span>Face data stays on your iPhone</span>
+    </div>
+
+    <h2>Introduction</h2>
+    <p>
+      This policy covers the K-Phi iPhone app and its home-screen widget, made by CommonLogix LLC ("CommonLogix," "we," "us," or "our").
+      It is also K-Phi's written policy for face data (biometric identifiers and biometric information). Our general
+      <a href="privacy.html">CommonLogix Privacy Policy</a> covers our website and support email.
+    </p>
+
+    <h2>Plain-English Summary</h2>
+    <p>
+      K-Phi works offline. It has no account, no ads, no analytics, no tracking, and no server. CommonLogix does not collect, receive,
+      sell, or share your data. Nothing you do in K-Phi is sent anywhere.
+    </p>
+
+    <div class="callout">
+      <p style="margin-bottom: 0;">
+        <strong>Face data in one paragraph</strong><br />
+        K-Phi reads the shape and movement of your face with the iPhone's front TrueDepth camera and Apple's face tracking, only while a scan,
+        exercise, Relax session, or game is open. Photos, video, and depth maps are never saved. Saved scans and calibration stay in K-Phi's
+        own storage on your iPhone, are left out of iCloud and iPhone backups, and are deleted when you delete them, remove the person, or delete
+        the app. Everyone agrees to a face data consent in the app before K-Phi reads their face.
+      </p>
+    </div>
+
+    <h2>What K-Phi Reads</h2>
+    <p>
+      While a scan, exercise, Relax session, or game is open, K-Phi uses the front TrueDepth camera and Apple's face tracking to read the shape
+      and movement of your face. Scans save face geometry: measurements such as distances and proportions taken from Apple's fitted face mesh,
+      and the shape of that mesh from your center pose. Exercise calibration saves how far each of your movements usually goes.
+      Photos, video, and depth maps are never saved.
+    </p>
+
+    <h2>Why</h2>
+    <p>
+      Only to run the scan, exercises, Relax sessions, and games, and to show you your own records. A new scan's shape is also compared with
+      your earlier scans, only so K-Phi can warn you when a scan looks like a different person and keep it out of your records. K-Phi never
+      recognizes who anyone is, never uses face data for advertising, and never builds a profile.
+    </p>
+
+    <h2>Where It Stays</h2>
+    <p>
+      On your iPhone, in K-Phi's own storage. K-Phi has no servers. CommonLogix never receives, sells, rents, trades, or shares your face data,
+      and Apple Intelligence never receives it. Saved scans are left out of iCloud and iPhone backups, so they do not move to a new iPhone.
+    </p>
+
+    <h2>How Long It's Kept (Retention and Destruction)</h2>
+    <ul>
+      <li>Face readings during exercises, Relax, and games are used live and not kept.</li>
+      <li>Saved scans and calibration are kept until you delete them, remove the person, or delete K-Phi, and no longer than you use the app.</li>
+      <li>Deleting removes them from your iPhone right away. Because face data never leaves your iPhone and is left out of backups, there is no other copy for CommonLogix to keep or destroy. If you stop using K-Phi, delete the app to remove everything.</li>
+    </ul>
+
+    <h2>Consent and Changing Your Mind</h2>
+    <p>
+      K-Phi asks each person to agree to its face data consent before reading their face. You can withdraw consent at any time in
+      Settings › Face data. K-Phi then stops reading your face until you agree again, and you can delete your saved face data there too.
+    </p>
+
+    <h2>Other Records on Your iPhone</h2>
+    <ul>
+      <li><strong>Your records:</strong> exercise and relaxation sessions, game scores, routines, plans, people, and settings are stored in K-Phi's own storage on your iPhone.</li>
+      <li><strong>People:</strong> each person you add has separate records on your iPhone. Names stay on your iPhone.</li>
+      <li><strong>Party games:</strong> names typed for a pass-the-phone game are used for that game only. Faces are read live during each turn and not kept.</li>
+      <li><strong>Widget:</strong> the home-screen widget shows labels and states only (for example, "Do your morning scan"). It never shows face images, measurements, or other face data.</li>
+    </ul>
+
+    <h2>Apple Intelligence</h2>
+    <p>
+      When Apple Intelligence is on, K-Phi uses Apple's on-device model to word the coach's lines, host games, and write short recaps. It runs
+      on your iPhone. K-Phi gives it only short plain-text facts, such as "left side moved less during Gentle smile." It never receives your
+      camera picture, your face data, or your measurements. K-Phi does not use cloud AI or Private Cloud Compute.
+    </p>
+
+    <h2>Voice, Sound, and Permissions</h2>
+    <ul>
+      <li><strong>Camera:</strong> needed for scans, exercises, Relax, and games.</li>
+      <li><strong>Microphone:</strong> not used. K-Phi does not record audio. The coach voice is made on your iPhone with Apple's speech voices.</li>
+      <li><strong>Notifications:</strong> only if you turn on plan reminders. They are scheduled on your iPhone.</li>
+      <li><strong>Photos:</strong> K-Phi adds a share card to Photos only when you tap Share. It never reads your photo library.</li>
+      <li><strong>Health:</strong> K-Phi does not read from or write to Apple Health. Its measurements are not medical records.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>
+      K-Phi is for ages 13 and up. Anyone under 18 should use K-Phi with a parent or guardian, who should read and agree to the face data
+      consent for them. K-Phi collects no personal information from anyone, including children.
+    </p>
+
+    <h2>Your Choices</h2>
+    <p>
+      Delete exercise history, game history, scans, or all face data in Settings. Removing a person removes their records. Deleting the app
+      removes everything K-Phi stored. Because K-Phi keeps nothing on a server, CommonLogix has no copy of your data to look up, export, or delete.
+    </p>
+
+    <h2>Changes to This Policy</h2>
+    <p>If K-Phi's handling of data changes, this page and the Privacy page inside the app will change first.</p>
+
+    <h2>Contact Us</h2>
+    <p>Questions about privacy or face data: <a href="mailto:info@commonlogix.com">info@commonlogix.com</a></p>
+  
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="https://www.youtube.com/@CommonLogix" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://x.com/common_logix" target="_blank" rel="noopener noreferrer">Twitter X</a>
+        <a href="https://www.tiktok.com/@common_logix" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.instagram.com/commonlogix/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="mailto:info@commonlogix.com">Email</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CommonLogix LLC. Shipping sanity, one app at a time.</p>
+        <div class="footer-legal-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K-Phi: face games, guided expression practice, calm breathing sessions, and a face proportion scan. Runs on your iPhone. No accounts, no ads, no tracking.">
+  <title>K-Phi | Face Games, Practice &amp; Calm</title>
+  <link rel="icon" href="kphi/kphi-icon.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-darker: #0a0a0a;
+      --text-white: #ffffff;
+      --text-light: #e8e8e8;
+      --text-muted: rgba(255,255,255,0.55);
+      --accent-orange: #5fd39a;
+      --accent-orange-dark: #48b883;
+      --accent-blue: #7fe0b0;
+      --accent-blue-dim: rgba(95, 211, 154, 0.08);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      padding: 16px 32px;
+    }
+
+    .header-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .logo-text { font-size: 18px; font-weight: 700; }
+
+    .nav-links { display: flex; gap: 32px; font-size: 13px; text-transform: uppercase; }
+    .nav-links a { color: var(--text-light); text-decoration: none; }
+
+    /* ── HERO ───────────────────────────────────────────────────────── */
+    .hero {
+      padding: 160px 40px 60px;
+      background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent-orange);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 8vw, 72px);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero-icon {
+      width: 96px; border-radius: 22px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 10px rgba(95, 211, 154, 0.35));
+    }
+
+    .hero-sub {
+      max-width: 700px;
+      margin: 0 auto 16px;
+      color: var(--text-light);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 auto 32px;
+      max-width: 600px;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 18px 36px;
+      background: var(--accent-orange);
+      color: var(--bg-dark);
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover { background: var(--accent-orange-dark); transform: translateY(-2px); }
+
+    /* ── SCREENSHOTS ────────────────────────────────────────────────── */
+    .screenshot-section {
+      padding: 40px 20px;
+      background: var(--bg-dark);
+    }
+
+    .screen-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 220px;
+      border: 6px solid #1a1a1a;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .phone-frame img { width: 100%; display: block; }
+
+    /* ── SECTION SHARED ─────────────────────────────────────────────── */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-body {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── INTRO SECTION ──────────────────────────────────────────────── */
+    .intro-section {
+      padding: 80px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro-section .section-body { margin: 0 auto; }
+
+    .privacy-strip {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .privacy-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-light);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .privacy-pill span.dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      display: inline-block;
+    }
+
+    /* ── FEATURE GRID ───────────────────────────────────────────────── */
+    .features { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+
+    .features-header { margin-bottom: 48px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.02);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+
+    .feature-card:hover { border-color: rgba(95,211,154,0.25); }
+
+    .feature-card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .feature-card ul {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-card ul li {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .feature-card ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-size: 11px;
+      top: 2px;
+    }
+
+    /* ── DEEP DIVE ROWS ─────────────────────────────────────────────── */
+    .deep-section {
+      padding: 80px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .deep-section.alt { background: rgba(255,255,255,0.015); }
+
+    .deep-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .deep-inner.reverse { direction: rtl; }
+    .deep-inner.reverse > * { direction: ltr; }
+
+    .deep-text {}
+
+    .deep-list {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .deep-list li {
+      display: flex;
+      gap: 14px;
+    }
+
+    .deep-list-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(95,211,154,0.1);
+      border: 1px solid rgba(95,211,154,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .deep-list-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-white);
+      margin-bottom: 3px;
+    }
+
+    .deep-list-text span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    .deep-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .stat-card .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      display: block;
+    }
+
+    .stat-card .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── CALLOUT / HIGHLIGHT ────────────────────────────────────────── */
+    .callout-section {
+      padding: 80px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(95,211,154,0.03);
+    }
+
+    .callout-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .callout-inner .section-label { display: block; }
+
+    .callout-quote {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-white);
+      margin: 20px 0;
+    }
+
+    .callout-sub {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ── MISSION ────────────────────────────────────────────────────── */
+    .mission {
+      background: rgba(95, 211, 154, 0.03);
+      padding: 80px 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .mission-content { max-width: 750px; margin: 0 auto; }
+
+    .mission-content h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .mission-content p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .mission-content p:last-of-type { margin-bottom: 0; }
+
+    .developer-note {
+      margin-top: 48px;
+      padding: 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: left;
+    }
+
+    .developer-note h3 {
+      font-size: 16px;
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .developer-note p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .developer-note p:last-child { margin-bottom: 0; }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────── */
+    footer {
+      padding: 60px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+    .widget-row { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+    .widget-row img { border-radius: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); max-width: 100%; }
+    .note-small { font-size: 12px; color: var(--text-muted); margin-top: 18px; line-height: 1.6; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .deep-inner { grid-template-columns: 1fr; gap: 40px; }
+      .deep-inner.reverse { direction: ltr; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 120px 24px 50px; }
+      .hero-title { font-size: 36px; }
+      .screen-grid { grid-template-columns: repeat(2, 1fr); }
+      .features, .deep-section, .mission { padding: 60px 24px; }
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo-container">
+        <img src="logo.png" alt="CommonLogix" style="width: 32px; height: 32px;">
+        <div class="logo-text">CommonLogix®</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#apps">Back to Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="kphi/kphi-icon.png" alt="K-Phi app icon" class="hero-icon">
+    <div class="hero-eyebrow">Face Games · Expression Practice · Calm</div>
+    <h1 class="hero-title">K-Phi</h1>
+    <p class="hero-sub">
+      Your face is the controller. Play silly face games, follow guided expression practice, take five quiet minutes with a glowing breathing ring, and scan your face to see your Phi — all on your iPhone, with nothing sent anywhere.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Runs on Your iPhone</span>
+      <span class="badge">No Accounts</span>
+      <span class="badge">No Ads Ever</span>
+      <span class="badge">No Tracking</span>
+      <span class="badge">English &amp; 한국어</span>
+    </div>
+    <span class="btn-primary" style="cursor: default;">Coming to the App Store</span>
+  </section>
+
+  <section class="screenshot-section">
+    <div class="screen-grid">
+      <div class="phone-frame"><img src="kphi/kphi-today.jpg" alt="Today: scan to get your phi"></div>
+      <div class="phone-frame"><img src="kphi/kphi-play.jpg" alt="Play: games you play with your face"></div>
+      <div class="phone-frame"><img src="kphi/kphi-relax-session.jpg" alt="Relax: glowing breathing ring"></div>
+      <div class="phone-frame"><img src="kphi/kphi-relax.jpg" alt="Relax: quick resets and wind-downs"></div>
+      <div class="phone-frame"><img src="kphi/kphi-exercise.jpg" alt="Exercise: guided expression practice"></div>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="section-label">Face-Powered, Phone-Private</div>
+    <h2 class="section-title">A face app that keeps your face to itself.</h2>
+    <p class="section-body">
+      K-Phi uses the iPhone's front TrueDepth camera and Apple's face tracking to read the shape and movement of your face — to steer a game, count an expression, or draw a soft grid over your face while you breathe.
+      <br><br>
+      There are no servers behind it. Photos, video, and depth maps are never saved. Your scans and settings live in K-Phi's own storage on your iPhone, are left out of iCloud and iPhone backups, and can be deleted from Settings at any time. Everyone who uses the camera agrees to a plain-language face data consent first.
+    </p>
+    <div class="privacy-strip">
+      <div class="privacy-pill"><span class="dot"></span> No servers or cloud accounts</div>
+      <div class="privacy-pill"><span class="dot"></span> Face data stays on your iPhone</div>
+      <div class="privacy-pill"><span class="dot"></span> Left out of backups</div>
+      <div class="privacy-pill"><span class="dot"></span> On-device Apple AI only</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="features">
+    <div class="features-header">
+      <div class="section-label">What's Inside</div>
+      <h2 class="section-title">Play. Practice. Breathe.<br>Scan.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-card-icon">🎮</span>
+        <h3>Face Games</h3>
+        <p>Original arcade and party games you play with your face. Steer with your head, fire with an open mouth, flap with your brows.</p>
+        <ul>
+          <li>Brick Bounce with laser, multi-ball, and grip power-ups</li>
+          <li>Brow Flight, Jaw Blaster, Drift Ship, Space Defender</li>
+          <li>Poker Face and Resting Face Off for pass-the-phone fun</li>
+          <li>Built-in break reminders and a safety note before every game</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">🌿</span>
+        <h3>Relax</h3>
+        <p>Short, quiet breathing sessions with a glowing ring that fills and empties with your breath, a soft face grid, and gentle bells instead of beeps.</p>
+        <ul>
+          <li>One-Minute Reset, Box Reset, Long Exhale Unwind, Evening Wind-Down</li>
+          <li>Face Relax walks through each part of your face</li>
+          <li>Coach as voice, text bubbles, or silent — your choice</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">🙂</span>
+        <h3>Guided Expression Practice</h3>
+        <p>Gentle smiles, brow lifts, jaw and cheek movements. K-Phi calibrates to you, counts each rep after a short hold, and tells you when to rest.</p>
+        <ul>
+          <li>34 ready-made programs and a full movement library</li>
+          <li>Build your own routines</li>
+          <li>Week view, streaks, and a yearly practice grid</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">φ</span>
+        <h3>Phi Scan</h3>
+        <p>Five poses in ordinary light, about a minute. K-Phi measures soft-tissue proportions and shows how close five of them are to 1.618 — as a percentage, not a beauty rank.</p>
+        <ul>
+          <li>Morning, afternoon, and evening scans</li>
+          <li>Saved scan history with every measurement explained</li>
+          <li>Warns you if a scan looks like a different person</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">✨</span>
+        <h3>On-Device AI Coach</h3>
+        <p>With Apple Intelligence on, Apple's on-device model words the coach's lines, hosts games, and writes short recaps. It runs on your iPhone and never sees your camera picture or face data.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">📱</span>
+        <h3>Home-Screen Widget</h3>
+        <p>Small, medium, and large widgets. The small one shows what's up next; the others give you one-tap Scan, Exercise, and Relax buttons. Labels only — never your face or your numbers.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">👨‍👩‍👧</span>
+        <h3>People</h3>
+        <p>Add family members on the same iPhone. Each person has their own records and their own face data consent.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">🗣️</span>
+        <h3>Voices &amp; Languages</h3>
+        <p>Choose a coach voice, including Apple's downloadable Enhanced and Premium voices. The whole app is available in English and Korean.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section">
+    <div class="deep-inner">
+      <div class="deep-text">
+        <div class="section-label">Play</div>
+        <h2 class="section-title">Your face is the controller.</h2>
+        <p class="section-body">Every game is original and built around a few simple face moves. Play seated, move gently, and take breaks — K-Phi reminds you.</p>
+        <ul class="deep-list">
+          <li><div class="deep-list-icon">🧱</div><div class="deep-list-text"><strong>Brick Bounce</strong><span>Steer the paddle with your head. Red bricks give lasers you fire with your brows, green bricks split the ball, blue bricks let the paddle hold it.</span></div></li>
+          <li><div class="deep-list-icon">🕊️</div><div class="deep-list-text"><strong>Brow Flight</strong><span>Lift a paper crane with your brows.</span></div></li>
+          <li><div class="deep-list-icon">🚀</div><div class="deep-list-text"><strong>Jaw Blaster</strong><span>Open your mouth to fire at drifting space jellies; pucker for a shield.</span></div></li>
+          <li><div class="deep-list-icon">🃏</div><div class="deep-list-text"><strong>Poker Face</strong><span>Bad jokes and strange thoughts. Don't crack.</span></div></li>
+        </ul>
+      </div>
+      <div class="deep-visual">
+        <div class="stat-card"><span class="stat-num">16</span><div class="stat-label">Original face games</div></div>
+        <div class="stat-row">
+          <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Photos or video saved</div></div>
+          <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Servers</div></div>
+        </div>
+        <div class="stat-card"><span class="stat-num">20 min</span><div class="stat-label">Play, then a friendly break reminder</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section alt">
+    <div class="deep-inner reverse">
+      <div class="deep-text">
+        <div class="section-label">Relax &amp; Practice</div>
+        <h2 class="section-title">Five quiet minutes, any time.</h2>
+        <p class="section-body">A calm corner of the app for breathing and gentle face movement. Nothing is scored.</p>
+        <ul class="deep-list">
+          <li><div class="deep-list-icon">⭕</div><div class="deep-list-text"><strong>Glowing breath ring</strong><span>Fills as you breathe in, empties as you breathe out, with your face grid softly in view.</span></div></li>
+          <li><div class="deep-list-icon">🔔</div><div class="deep-list-text"><strong>Soft bells</strong><span>A singing bowl and chimes mark each phase. Turn them off any time.</span></div></li>
+          <li><div class="deep-list-icon">💬</div><div class="deep-list-text"><strong>Your kind of coach</strong><span>Voice, text bubbles, or silent.</span></div></li>
+          <li><div class="deep-list-icon">📅</div><div class="deep-list-text"><strong>Programs</strong><span>Pick a goal, tap Start, and K-Phi lines up each day's session.</span></div></li>
+        </ul>
+      </div>
+      <div class="deep-visual">
+        <div class="stat-card"><span class="stat-num">8</span><div class="stat-label">Relax sessions, from 60 seconds</div></div>
+        <div class="stat-row">
+          <div class="stat-card"><span class="stat-num">34</span><div class="stat-label">Practice programs</div></div>
+          <div class="stat-card"><span class="stat-num">3</span><div class="stat-label">Coach modes</div></div>
+        </div>
+        <div class="widget-row">
+          <img src="kphi/kphi-widget-medium.png" alt="K-Phi medium widget" style="width: 100%; max-width: 420px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout-section">
+    <div class="callout-inner">
+      <span class="section-label">About Phi</span>
+      <div class="callout-quote">
+        Phi is a percentage comparing five of your face's proportions with 1.618. It is not a beauty score, and it is not a rank.
+      </div>
+      <p class="callout-sub">
+        K-Phi measures the skin surface, not bone. It is a personal measurement, practice, relaxation, and entertainment app — not a medical device, and it does not promise any change to your face or health.
+      </p>
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="mission-content">
+      <h2>Built to be playful, and private.</h2>
+      <p>Face-tracking apps usually ask you to trust a server. K-Phi was built so there is nothing to trust: the camera, the measurements, and the AI all run on your iPhone.</p>
+      <div class="developer-note">
+        <h3>Your Face Data</h3>
+        <p>Before K-Phi reads anyone's face, that person agrees to a short consent explaining what is read, why, where it stays, and how long it's kept. You can withdraw consent or delete all face data in Settings › Face data.</p>
+        <p>Read the full <a href="kphi-privacy.html" style="color: var(--accent-blue);">K-Phi Privacy Policy</a> and <a href="kphi-terms.html" style="color: var(--accent-blue);">K-Phi Terms of Use</a>.</p>
+      </div>
+      <p class="note-small">Requires an iPhone with Face ID (TrueDepth camera). AI coaching requires Apple Intelligence; without it, K-Phi uses built-in lines. For ages 13+; under 18 with a parent or guardian.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 CommonLogix LLC. All rights reserved.</p>
+    <p style="margin-top: 10px;">
+      <a href="index.html">CommonLogix</a> •
+      <a href="support.html">Support</a> •
+      <a href="kphi-privacy.html">K-Phi Privacy</a> •
+      <a href="kphi-terms.html">K-Phi Terms</a>
+    </p>
+  </footer>
+
+</body>
+</html>
