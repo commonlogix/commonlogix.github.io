@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="K-Phi: face games, guided expression practice, calm breathing sessions, and a face proportion scan. Runs on your iPhone. No accounts, no ads, no tracking.">
-  <title>K-Phi | Face Games, Practice &amp; Calm</title>
+  <meta name="description" content="Golden: Face Exercise Trainer follows your face with the front camera, counts each rep, and coaches you through each exercise. No face data is stored.">
+  <title>Golden: Face Exercise Trainer</title>
   <link rel="icon" href="kphi/kphi-icon.png">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
@@ -78,13 +78,16 @@
       letter-spacing: 2px;
       margin-bottom: 16px;
       text-transform: uppercase;
+      overflow-wrap: anywhere;
     }
 
     .hero-title {
-      font-size: clamp(40px, 8vw, 72px);
+      font-size: clamp(32px, 5vw, 56px);
       font-weight: 900;
-      line-height: 1;
-      margin-bottom: 24px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 auto 24px;
+      max-width: min(16ch, 100%);
     }
 
     .hero-icon {
@@ -154,6 +157,7 @@
     .phone-frame {
       width: 100%;
       max-width: 220px;
+      min-width: 0;
       border: 6px solid #1a1a1a;
       border-radius: 30px;
       overflow: hidden;
@@ -161,7 +165,7 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.6);
     }
 
-    .phone-frame img { width: 100%; display: block; }
+    .phone-frame img { width: 100%; max-width: 100%; display: block; }
 
     /* ── SECTION SHARED ─────────────────────────────────────────────── */
     .section-label {
@@ -490,9 +494,13 @@
     }
 
     @media (max-width: 768px) {
-      .hero { padding: 120px 24px 50px; }
-      .hero-title { font-size: 36px; }
-      .screen-grid { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 16px; }
+      .nav-links { gap: 12px; font-size: 11px; }
+      .hero { padding: 120px 20px 50px; }
+      .hero-eyebrow { font-size: 12px; letter-spacing: 1px; }
+      .hero-title { font-size: 32px; }
+      .hero-badges, .hero-sub { max-width: 100%; }
+      .screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .features, .deep-section, .mission { padding: 60px 24px; }
       .stat-row { grid-template-columns: 1fr; }
     }
@@ -513,14 +521,15 @@
   </header>
 
   <section class="hero">
-    <img src="kphi/kphi-icon.png" alt="K-Phi app icon" class="hero-icon">
-    <div class="hero-eyebrow">Face Games · Expression Practice · Calm</div>
-    <h1 class="hero-title">K-Phi</h1>
+    <img src="kphi/kphi-icon.png" alt="Golden app icon" class="hero-icon">
+    <div class="hero-eyebrow">Real-Time Coach &amp; Ratio Score</div>
+    <h1 class="hero-title">Golden: Face Exercise Trainer</h1>
     <p class="hero-sub">
-      Your face is the controller. Play silly face games, follow guided expression practice, take five quiet minutes with a glowing breathing ring, and scan your face to see your Phi — all on your iPhone, with nothing sent anywhere.
+      Your face is the controller. Follow a real-time face exercise coach, play face games, take five quiet minutes with a glowing breathing ring, and scan for your Golden Score. The camera reads your face live, and no face data is stored.
     </p>
     <div class="hero-badges">
       <span class="badge">Runs on Your iPhone</span>
+      <span class="badge">No Face Data Stored</span>
       <span class="badge">No Accounts</span>
       <span class="badge">No Ads Ever</span>
       <span class="badge">No Tracking</span>
@@ -531,7 +540,7 @@
 
   <section class="screenshot-section">
     <div class="screen-grid">
-      <div class="phone-frame"><img src="kphi/kphi-today.jpg" alt="Today: scan to get your phi"></div>
+      <div class="phone-frame"><img src="kphi/kphi-today.jpg" alt="Today: scan for your Golden Score"></div>
       <div class="phone-frame"><img src="kphi/kphi-play.jpg" alt="Play: games you play with your face"></div>
       <div class="phone-frame"><img src="kphi/kphi-relax-session.jpg" alt="Relax: glowing breathing ring"></div>
       <div class="phone-frame"><img src="kphi/kphi-relax.jpg" alt="Relax: quick resets and wind-downs"></div>
@@ -541,17 +550,17 @@
 
   <section class="intro-section">
     <div class="section-label">Face-Powered, Phone-Private</div>
-    <h2 class="section-title">A face app that keeps your face to itself.</h2>
+    <h2 class="section-title">Your face, read live. Never kept.</h2>
     <p class="section-body">
-      K-Phi uses the iPhone's front TrueDepth camera and Apple's face tracking to read the shape and movement of your face — to steer a game, count an expression, or draw a soft grid over your face while you breathe.
+      Golden: Face Exercise Trainer uses the iPhone's front TrueDepth camera and Apple's face tracking to read the shape and movement of your face, only while a game, an exercise, a Relax session, or a scan is open.
       <br><br>
-      There are no servers behind it. Photos, video, and depth maps are never saved. Your scans and settings live in K-Phi's own storage on your iPhone, are left out of iCloud and iPhone backups, and can be deleted from Settings at any time. Everyone who uses the camera agrees to a plain-language face data consent first.
+      Face readings are used for that moment and erased when the session ends. The finished scan result and its face grid stay in memory only while Golden stays open, and are erased when the app leaves the foreground. Nothing about your face is written to disk, shared, or sold, and it never leaves your iPhone. Photos and video are never recorded.
     </p>
     <div class="privacy-strip">
       <div class="privacy-pill"><span class="dot"></span> No servers or cloud accounts</div>
-      <div class="privacy-pill"><span class="dot"></span> Face data stays on your iPhone</div>
-      <div class="privacy-pill"><span class="dot"></span> Left out of backups</div>
-      <div class="privacy-pill"><span class="dot"></span> On-device Apple AI only</div>
+      <div class="privacy-pill"><span class="dot"></span> No face data stored</div>
+      <div class="privacy-pill"><span class="dot"></span> Gone when you leave the app</div>
+      <div class="privacy-pill"><span class="dot"></span> No cloud AI</div>
     </div>
   </section>
 
@@ -569,8 +578,8 @@
         <p>Original arcade and party games you play with your face. Steer with your head, fire with an open mouth, flap with your brows.</p>
         <ul>
           <li>Brick Bounce with laser, multi-ball, and grip power-ups</li>
-          <li>Brow Flight, Jaw Blaster, Drift Ship, Space Defender</li>
-          <li>Poker Face and Resting Face Off for pass-the-phone fun</li>
+          <li>Lantern Lift, Jaw Blaster, Drift Ship, Space Defender</li>
+          <li>Poker Face for pass-the-phone fun</li>
           <li>Built-in break reminders and a safety note before every game</li>
         </ul>
       </div>
@@ -587,27 +596,27 @@
       <div class="feature-card">
         <span class="feature-card-icon">🙂</span>
         <h3>Guided Expression Practice</h3>
-        <p>Gentle smiles, brow lifts, jaw and cheek movements. K-Phi calibrates to you, counts each rep after a short hold, and tells you when to rest.</p>
+        <p>Gentle smiles, brow lifts, jaw and cheek movements. A short warm-up each session follows your range. Golden counts each rep after a short hold, and tells you when to rest.</p>
         <ul>
-          <li>34 ready-made programs and a full movement library</li>
+          <li>32 ready-made programs and a full movement library</li>
           <li>Build your own routines</li>
           <li>Week view, streaks, and a yearly practice grid</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="feature-card-icon">φ</span>
-        <h3>Phi Scan</h3>
-        <p>Five poses in ordinary light, about a minute. K-Phi measures soft-tissue proportions and shows how close five of them are to 1.618 — as a percentage, not a beauty rank.</p>
+        <h3>Golden Score</h3>
+        <p>Five poses in ordinary light, about a minute. See how close five proportions sit to 1.618, as your Golden Score, right on the scan screen. It is not a beauty rank, and it isn't saved. Each scan stands on its own.</p>
         <ul>
-          <li>Morning, afternoon, and evening scans</li>
-          <li>Saved scan history with every measurement explained</li>
-          <li>Warns you if a scan looks like a different person</li>
+          <li>Shown live on the scan screen</li>
+          <li>Held in memory only while Golden stays open</li>
+          <li>The app keeps only the time of day you scanned, with no numbers</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="feature-card-icon">✨</span>
         <h3>On-Device AI Coach</h3>
-        <p>With Apple Intelligence on, Apple's on-device model words the coach's lines, hosts games, and writes short recaps. It runs on your iPhone and never sees your camera picture or face data.</p>
+        <p>Exercise lines are recorded clips that play on this iPhone. With Apple Intelligence on, Apple's on-device model can word other screens, such as game recaps. It never sees your camera picture or face data. Golden does not use cloud AI.</p>
       </div>
       <div class="feature-card">
         <span class="feature-card-icon">📱</span>
@@ -617,12 +626,12 @@
       <div class="feature-card">
         <span class="feature-card-icon">👨‍👩‍👧</span>
         <h3>People</h3>
-        <p>Add family members on the same iPhone. Each person has their own records and their own face data consent.</p>
+        <p>Add family members on the same iPhone. Each person keeps their own exercise and game history. No face data is stored for anyone.</p>
       </div>
       <div class="feature-card">
         <span class="feature-card-icon">🗣️</span>
         <h3>Voices &amp; Languages</h3>
-        <p>Choose a coach voice, including Apple's downloadable Enhanced and Premium voices. The whole app is available in English and Korean.</p>
+        <p>The coach speaks with recorded voices on this iPhone. Choose voice, word bubbles, or silence. English and Korean.</p>
       </div>
     </div>
   </section>
@@ -632,16 +641,16 @@
       <div class="deep-text">
         <div class="section-label">Play</div>
         <h2 class="section-title">Your face is the controller.</h2>
-        <p class="section-body">Every game is original and built around a few simple face moves. Play seated, move gently, and take breaks — K-Phi reminds you.</p>
+        <p class="section-body">Every game is original and built around a few simple face moves. Play seated, move gently, and take breaks. Golden reminds you.</p>
         <ul class="deep-list">
           <li><div class="deep-list-icon">🧱</div><div class="deep-list-text"><strong>Brick Bounce</strong><span>Steer the paddle with your head. Red bricks give lasers you fire with your brows, green bricks split the ball, blue bricks let the paddle hold it.</span></div></li>
-          <li><div class="deep-list-icon">🕊️</div><div class="deep-list-text"><strong>Brow Flight</strong><span>Lift a paper crane with your brows.</span></div></li>
+          <li><div class="deep-list-icon">🕊️</div><div class="deep-list-text"><strong>Lantern Lift</strong><span>Lift a paper lantern with your brows.</span></div></li>
           <li><div class="deep-list-icon">🚀</div><div class="deep-list-text"><strong>Jaw Blaster</strong><span>Open your mouth to fire at drifting space jellies; pucker for a shield.</span></div></li>
           <li><div class="deep-list-icon">🃏</div><div class="deep-list-text"><strong>Poker Face</strong><span>Bad jokes and strange thoughts. Don't crack.</span></div></li>
         </ul>
       </div>
       <div class="deep-visual">
-        <div class="stat-card"><span class="stat-num">16</span><div class="stat-label">Original face games</div></div>
+        <div class="stat-card"><span class="stat-num">15</span><div class="stat-label">Original face games</div></div>
         <div class="stat-row">
           <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Photos or video saved</div></div>
           <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Servers</div></div>
@@ -661,17 +670,17 @@
           <li><div class="deep-list-icon">⭕</div><div class="deep-list-text"><strong>Glowing breath ring</strong><span>Fills as you breathe in, empties as you breathe out, with your face grid softly in view.</span></div></li>
           <li><div class="deep-list-icon">🔔</div><div class="deep-list-text"><strong>Soft bells</strong><span>A singing bowl and chimes mark each phase. Turn them off any time.</span></div></li>
           <li><div class="deep-list-icon">💬</div><div class="deep-list-text"><strong>Your kind of coach</strong><span>Voice, text bubbles, or silent.</span></div></li>
-          <li><div class="deep-list-icon">📅</div><div class="deep-list-text"><strong>Programs</strong><span>Pick a goal, tap Start, and K-Phi lines up each day's session.</span></div></li>
+          <li><div class="deep-list-icon">📅</div><div class="deep-list-text"><strong>Programs</strong><span>Pick a goal, tap Start, and Golden lines up each day's session.</span></div></li>
         </ul>
       </div>
       <div class="deep-visual">
         <div class="stat-card"><span class="stat-num">8</span><div class="stat-label">Relax sessions, from 60 seconds</div></div>
         <div class="stat-row">
-          <div class="stat-card"><span class="stat-num">34</span><div class="stat-label">Practice programs</div></div>
+          <div class="stat-card"><span class="stat-num">32</span><div class="stat-label">Practice programs</div></div>
           <div class="stat-card"><span class="stat-num">3</span><div class="stat-label">Coach modes</div></div>
         </div>
         <div class="widget-row">
-          <img src="kphi/kphi-widget-medium.png" alt="K-Phi medium widget" style="width: 100%; max-width: 420px;">
+          <img src="kphi/kphi-widget-medium.png" alt="Golden medium widget" style="width: 100%; max-width: 420px;">
         </div>
       </div>
     </div>
@@ -679,12 +688,12 @@
 
   <section class="callout-section">
     <div class="callout-inner">
-      <span class="section-label">About Phi</span>
+      <span class="section-label">About the Golden Score</span>
       <div class="callout-quote">
-        Phi is a percentage comparing five of your face's proportions with 1.618. It is not a beauty score, and it is not a rank.
+        The Golden Score compares five proportions with 1.618. It is not a beauty score, and it is not a rank.
       </div>
       <p class="callout-sub">
-        K-Phi measures the skin surface, not bone. It is a personal measurement, practice, relaxation, and entertainment app — not a medical device, and it does not promise any change to your face or health.
+        Golden measures the skin surface, not bone. It is a personal measurement, practice, relaxation, and entertainment app. It is not a medical device, and it does not promise any change to your face or health.
       </p>
     </div>
   </section>
@@ -692,13 +701,13 @@
   <section class="mission">
     <div class="mission-content">
       <h2>Built to be playful, and private.</h2>
-      <p>Face-tracking apps usually ask you to trust a server. K-Phi was built so there is nothing to trust: the camera, the measurements, and the AI all run on your iPhone.</p>
+      <p>The camera, the measurements, and the coach all run on your iPhone. No face data is stored.</p>
       <div class="developer-note">
-        <h3>Your Face Data</h3>
-        <p>Before K-Phi reads anyone's face, that person agrees to a short consent explaining what is read, why, where it stays, and how long it's kept. You can withdraw consent or delete all face data in Settings › Face data.</p>
-        <p>Read the full <a href="kphi-privacy.html" style="color: var(--accent-blue);">K-Phi Privacy Policy</a> and <a href="kphi-terms.html" style="color: var(--accent-blue);">K-Phi Terms of Use</a>.</p>
+        <h3>Camera Notice</h3>
+        <p>Before the camera first turns on, each person sees a short notice: the camera reads your face live, nothing about your face is saved, and you can turn camera features off in Settings › Camera.</p>
+        <p>Read the full <a href="kphi-privacy.html" style="color: var(--accent-blue);">Golden Privacy Policy</a> and <a href="kphi-terms.html" style="color: var(--accent-blue);">Golden Terms of Use</a>.</p>
       </div>
-      <p class="note-small">Requires an iPhone with Face ID (TrueDepth camera). AI coaching requires Apple Intelligence; without it, K-Phi uses built-in lines. For ages 13+; under 18 with a parent or guardian.</p>
+      <p class="note-small">Requires an iPhone with Face ID (TrueDepth camera). Exercise coaching uses recorded lines on this iPhone. For ages 13 and up. Under 18, ask a parent first.</p>
     </div>
   </section>
 
@@ -707,8 +716,8 @@
     <p style="margin-top: 10px;">
       <a href="index.html">CommonLogix</a> •
       <a href="support.html">Support</a> •
-      <a href="kphi-privacy.html">K-Phi Privacy</a> •
-      <a href="kphi-terms.html">K-Phi Terms</a>
+      <a href="kphi-privacy.html">Golden Privacy</a> •
+      <a href="kphi-terms.html">Golden Terms</a>
     </p>
   </footer>
 
