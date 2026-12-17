@@ -3,723 +3,447 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Golden: Face Exercise Trainer follows your face with the front camera, counts each rep, and coaches you through each exercise. No face data is stored.">
   <title>Golden: Face Exercise Trainer</title>
+  <meta name="description" content="Golden is a real-time face exercise trainer. It follows your face, counts your reps, and coaches you through 32 guided programs. Let's get golden.">
+  <link rel="canonical" href="https://commonlogix.com/kphi.html">
   <link rel="icon" href="kphi/kphi-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CommonLogix">
+  <meta property="og:title" content="Golden: Face Exercise Trainer">
+  <meta property="og:description" content="A real-time face exercise trainer. Golden follows your face, counts your reps, and coaches you through 32 guided programs. Let's get golden.">
+  <meta property="og:url" content="https://commonlogix.com/kphi.html">
+  <meta property="og:image" content="https://commonlogix.com/golden/og_share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Golden. Real-Time Face Exercise Trainer. Let's get golden.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Golden: Face Exercise Trainer">
+  <meta name="twitter:description" content="A real-time face exercise trainer. Golden follows your face, counts your reps, and coaches you through 32 guided programs. Let's get golden.">
+  <meta name="twitter:image" content="https://commonlogix.com/golden/og_share.png">
+  <meta name="twitter:image:alt" content="Golden. Real-Time Face Exercise Trainer. Let's get golden.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,680;1,9..144,560&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750;1,6..12,400&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg-dark: #0f0f0f;
-      --bg-darker: #0a0a0a;
-      --text-white: #ffffff;
-      --text-light: #e8e8e8;
-      --text-muted: rgba(255,255,255,0.55);
-      --accent-orange: #5fd39a;
-      --accent-orange-dark: #48b883;
-      --accent-blue: #7fe0b0;
-      --accent-blue-dim: rgba(95, 211, 154, 0.08);
-      --border: rgba(255,255,255,0.07);
+      --ivory: #F7F3EC;
+      --ivory-deep: #EFE6D6;
+      --paper: #FFFCF8;
+      --ink: #2A2724;
+      --muted: #5E5852;
+      --gold: #8C6A2F;
+      --gold-deep: #5C4318;
+      --line: rgba(42, 39, 36, 0.12);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-white);
-      overflow-x: hidden;
+      font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
       line-height: 1.6;
     }
 
-    /* ── HEADER ─────────────────────────────────────────────────────── */
+    img { max-width: 100%; height: auto; }
+
+    a { color: var(--gold-deep); }
+
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: rgba(15, 15, 15, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      z-index: 1000;
-      padding: 16px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     .header-content {
-      max-width: 1600px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .logo-container {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text-white);
+      color: var(--ink);
+      font-weight: 750;
     }
 
-    .logo-text { font-size: 18px; font-weight: 700; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 16px 22px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-    .nav-links { display: flex; gap: 32px; font-size: 13px; text-transform: uppercase; }
-    .nav-links a { color: var(--text-light); text-decoration: none; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
 
-    /* ── HERO ───────────────────────────────────────────────────────── */
     .hero {
-      padding: 160px 40px 60px;
-      background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 24px;
       text-align: center;
     }
 
-    .hero-eyebrow {
-      font-family: 'Space Mono', monospace;
-      color: var(--accent-orange);
-      font-size: 14px;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
+    .eyebrow {
+      color: var(--gold-deep);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      overflow-wrap: anywhere;
     }
 
-    .hero-title {
-      font-size: clamp(32px, 5vw, 56px);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin: 0 auto 24px;
-      max-width: min(16ch, 100%);
+    h1 {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-weight: 680;
+      font-size: clamp(56px, 9vw, 104px);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin: 14px 0 8px;
     }
 
-    .hero-icon {
-      width: 96px; border-radius: 22px;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 0 10px rgba(95, 211, 154, 0.35));
+    .tagline {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-style: italic;
+      font-weight: 560;
+      font-size: clamp(26px, 3vw, 36px);
+      color: var(--gold);
     }
 
-    .hero-sub {
-      max-width: 700px;
-      margin: 0 auto 16px;
-      color: var(--text-light);
-      font-size: 16px;
-      line-height: 1.7;
+    .lede {
+      max-width: 680px;
+      margin: 22px auto 0;
+      font-size: 18px;
+      color: var(--muted);
     }
 
-    .hero-badges {
+    .badges {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 0 auto 32px;
-      max-width: 600px;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px auto 0;
+      max-width: 720px;
     }
 
     .badge {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--text-muted);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
     }
 
-    .btn-primary {
+    .store-pill {
       display: inline-block;
-      padding: 18px 36px;
-      background: var(--accent-orange);
-      color: var(--bg-dark);
-      border-radius: 50px;
-      font-weight: 700;
+      margin-top: 28px;
+      background: var(--gold-deep);
+      color: #FFFCF8;
       text-decoration: none;
-      text-transform: uppercase;
-      font-size: 14px;
-      transition: all 0.3s ease;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
     }
 
-    .btn-primary:hover { background: var(--accent-orange-dark); transform: translateY(-2px); }
-
-    /* ── SCREENSHOTS ────────────────────────────────────────────────── */
-    .screenshot-section {
-      padding: 40px 20px;
-      background: var(--bg-dark);
+    .hero-art {
+      width: min(1040px, 100%);
+      margin: 36px auto 0;
+      display: block;
+      border-radius: 28px;
     }
 
-    .screen-grid {
-      max-width: 1100px;
+    .feature {
+      max-width: 1040px;
       margin: 0 auto;
+      padding: 28px 24px 64px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      justify-items: center;
-    }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 220px;
-      min-width: 0;
-      border: 6px solid #1a1a1a;
-      border-radius: 30px;
-      overflow: hidden;
-      background: #000;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    }
-
-    .phone-frame img { width: 100%; max-width: 100%; display: block; }
-
-    /* ── SECTION SHARED ─────────────────────────────────────────────── */
-    .section-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent-orange);
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .section-body {
-      font-size: 15px;
-      color: var(--text-light);
-      line-height: 1.75;
-      max-width: 680px;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* ── INTRO SECTION ──────────────────────────────────────────────── */
-    .intro-section {
-      padding: 80px 40px;
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .intro-section .section-body { margin: 0 auto; }
-
-    .privacy-strip {
-      margin-top: 40px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .privacy-pill {
-      display: flex;
+      grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+      gap: 40px 56px;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 30px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-light);
-      background: rgba(255,255,255,0.03);
     }
 
-    .privacy-pill span.dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      display: inline-block;
-    }
+    .feature.reverse .feature-copy { order: 2; }
 
-    /* ── FEATURE GRID ───────────────────────────────────────────────── */
-    .features { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
-
-    .features-header { margin-bottom: 48px; }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .feature-card {
-      background: rgba(255,255,255,0.02);
-      padding: 32px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      transition: border-color 0.3s;
-    }
-
-    .feature-card:hover { border-color: rgba(95,211,154,0.25); }
-
-    .feature-card-icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .feature-card h3 {
-      color: var(--accent-blue);
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    .feature-card p {
-      font-size: 14px;
-      color: var(--text-light);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .feature-card ul {
-      list-style: none;
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .feature-card ul li {
-      font-size: 13px;
-      color: rgba(255,255,255,0.65);
-      padding-left: 14px;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .feature-card ul li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--accent-blue);
-      font-size: 11px;
-      top: 2px;
-    }
-
-    /* ── DEEP DIVE ROWS ─────────────────────────────────────────────── */
-    .deep-section {
-      padding: 80px 40px;
-      border-top: 1px solid var(--border);
-    }
-
-    .deep-section.alt { background: rgba(255,255,255,0.015); }
-
-    .deep-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .deep-inner.reverse { direction: rtl; }
-    .deep-inner.reverse > * { direction: ltr; }
-
-    .deep-text {}
-
-    .deep-list {
-      list-style: none;
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .deep-list li {
-      display: flex;
-      gap: 14px;
-    }
-
-    .deep-list-icon {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(95,211,154,0.1);
-      border: 1px solid rgba(95,211,154,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    .deep-list-text strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text-white);
-      margin-bottom: 3px;
-    }
-
-    .deep-list-text span {
-      font-size: 13px;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.55;
-    }
-
-    .deep-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .stat-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
-    }
-
-    .stat-card .stat-num {
-      font-family: 'Space Mono', monospace;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--accent-orange);
-      display: block;
-    }
-
-    .stat-card .stat-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    /* ── CALLOUT / HIGHLIGHT ────────────────────────────────────────── */
-    .callout-section {
-      padding: 80px 40px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(95,211,154,0.03);
-    }
-
-    .callout-inner {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .callout-inner .section-label { display: block; }
-
-    .callout-quote {
-      font-size: clamp(20px, 3vw, 28px);
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text-white);
-      margin: 20px 0;
-    }
-
-    .callout-sub {
-      font-size: 15px;
-      color: var(--text-light);
-      line-height: 1.7;
-    }
-
-    /* ── MISSION ────────────────────────────────────────────────────── */
-    .mission {
-      background: rgba(95, 211, 154, 0.03);
-      padding: 80px 40px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .mission-content { max-width: 750px; margin: 0 auto; }
-
-    .mission-content h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 900;
-      margin-bottom: 24px;
-    }
-
-    .mission-content p {
-      font-size: 15px;
-      color: var(--text-light);
-      line-height: 1.75;
-      margin-bottom: 20px;
-    }
-
-    .mission-content p:last-of-type { margin-bottom: 0; }
-
-    .developer-note {
-      margin-top: 48px;
-      padding: 32px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      text-align: left;
-    }
-
-    .developer-note h3 {
-      font-size: 16px;
-      color: var(--accent-blue);
-      margin-bottom: 16px;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      letter-spacing: 1px;
+    .feature-kicker {
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
-    .developer-note p {
-      font-size: 14px;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.75;
+    .feature h2 {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 680;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
     }
 
-    .developer-note p:last-child { margin-bottom: 0; }
+    .feature p { color: var(--muted); font-size: 17px; max-width: 38rem; }
 
-    /* ── FOOTER ─────────────────────────────────────────────────────── */
+    .feature p + p { margin-top: 12px; }
+
+    .feature-visual { justify-self: center; }
+
+    .feature-visual img {
+      width: min(280px, 78vw);
+      border-radius: 32px;
+      box-shadow: 0 22px 50px rgba(42, 39, 36, 0.14);
+      background: var(--paper);
+    }
+
+    .game-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      max-width: 38rem;
+    }
+
+    .game-list span {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .also {
+      max-width: 1040px;
+      margin: 0 auto 20px;
+      padding: 8px 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .also article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+    }
+
+    .also h3 {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .also p { color: var(--muted); font-size: 15px; }
+
     footer {
-      padding: 60px 40px;
+      border-top: 1px solid var(--line);
+      padding: 28px 24px 40px;
       text-align: center;
-      font-size: 12px;
-      color: rgba(255,255,255,0.3);
-      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
-
-    .widget-row { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
-    .widget-row img { border-radius: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); max-width: 100%; }
-    .note-small { font-size: 12px; color: var(--text-muted); margin-top: 18px; line-height: 1.6; }
-
-    /* ── RESPONSIVE ─────────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .deep-inner { grid-template-columns: 1fr; gap: 40px; }
-      .deep-inner.reverse { direction: ltr; }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 768px) {
-      header { padding: 16px; }
-      .nav-links { gap: 12px; font-size: 11px; }
-      .hero { padding: 120px 20px 50px; }
-      .hero-eyebrow { font-size: 12px; letter-spacing: 1px; }
-      .hero-title { font-size: 32px; }
-      .hero-badges, .hero-sub { max-width: 100%; }
-      .screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .features, .deep-section, .mission { padding: 60px 24px; }
-      .stat-row { grid-template-columns: 1fr; }
+    @media (max-width: 800px) {
+      .header-content { padding: 12px 16px; align-items: flex-start; }
+      .nav-links { gap: 10px 14px; font-size: 12px; letter-spacing: 0.06em; }
+      .hero { padding: 36px 16px 8px; }
+      .lede { font-size: 16px; }
+      .feature,
+      .feature.reverse {
+        grid-template-columns: 1fr;
+        padding: 12px 16px 48px;
+        gap: 22px;
+      }
+      .feature.reverse .feature-copy { order: -1; }
+      .nav-links { flex-wrap: nowrap; gap: 8px 10px; font-size: 11px; letter-spacing: 0.04em; }
+      .also { grid-template-columns: 1fr; padding: 0 16px 32px; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-content">
       <a href="index.html" class="logo-container">
-        <img src="logo.png" alt="CommonLogix" style="width: 32px; height: 32px;">
-        <div class="logo-text">CommonLogix®</div>
+        <img src="logo.png" alt="" width="32" height="32">
+        CommonLogix®
       </a>
-      <nav class="nav-links">
-        <a href="index.html#apps">Back to Studio</a>
+      <nav class="nav-links" aria-label="Golden">
+        <a href="index.html">Studio</a>
+        <a href="kphi-privacy.html">Privacy</a>
+        <a href="kphi-support.html">Support</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <img src="kphi/kphi-icon.png" alt="Golden app icon" class="hero-icon">
-    <div class="hero-eyebrow">Real-Time Coach &amp; Ratio Score</div>
-    <h1 class="hero-title">Golden: Face Exercise Trainer</h1>
-    <p class="hero-sub">
-      Your face is the controller. Follow a real-time face exercise coach, play face games, take five quiet minutes with a glowing breathing ring, and scan for your Golden Score. The camera reads your face live, and no face data is stored.
-    </p>
-    <div class="hero-badges">
-      <span class="badge">Runs on Your iPhone</span>
-      <span class="badge">No Face Data Stored</span>
-      <span class="badge">No Accounts</span>
-      <span class="badge">No Ads Ever</span>
-      <span class="badge">No Tracking</span>
-      <span class="badge">English &amp; 한국어</span>
-    </div>
-    <span class="btn-primary" style="cursor: default;">Coming to the App Store</span>
-  </section>
-
-  <section class="screenshot-section">
-    <div class="screen-grid">
-      <div class="phone-frame"><img src="kphi/kphi-today.jpg" alt="Today: scan for your Golden Score"></div>
-      <div class="phone-frame"><img src="kphi/kphi-play.jpg" alt="Play: games you play with your face"></div>
-      <div class="phone-frame"><img src="kphi/kphi-relax-session.jpg" alt="Relax: glowing breathing ring"></div>
-      <div class="phone-frame"><img src="kphi/kphi-relax.jpg" alt="Relax: quick resets and wind-downs"></div>
-      <div class="phone-frame"><img src="kphi/kphi-exercise.jpg" alt="Exercise: guided expression practice"></div>
-    </div>
-  </section>
-
-  <section class="intro-section">
-    <div class="section-label">Face-Powered, Phone-Private</div>
-    <h2 class="section-title">Your face, read live. Never kept.</h2>
-    <p class="section-body">
-      Golden: Face Exercise Trainer uses the iPhone's front TrueDepth camera and Apple's face tracking to read the shape and movement of your face, only while a game, an exercise, a Relax session, or a scan is open.
-      <br><br>
-      Face readings are used for that moment and erased when the session ends. The finished scan result and its face grid stay in memory only while Golden stays open, and are erased when the app leaves the foreground. Nothing about your face is written to disk, shared, or sold, and it never leaves your iPhone. Photos and video are never recorded.
-    </p>
-    <div class="privacy-strip">
-      <div class="privacy-pill"><span class="dot"></span> No servers or cloud accounts</div>
-      <div class="privacy-pill"><span class="dot"></span> No face data stored</div>
-      <div class="privacy-pill"><span class="dot"></span> Gone when you leave the app</div>
-      <div class="privacy-pill"><span class="dot"></span> No cloud AI</div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section class="features">
-    <div class="features-header">
-      <div class="section-label">What's Inside</div>
-      <h2 class="section-title">Play. Practice. Breathe.<br>Scan.</h2>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <span class="feature-card-icon">🎮</span>
-        <h3>Face Games</h3>
-        <p>Original arcade and party games you play with your face. Steer with your head, fire with an open mouth, flap with your brows.</p>
-        <ul>
-          <li>Brick Bounce with laser, multi-ball, and grip power-ups</li>
-          <li>Brow Flight, Jaw Blaster, Drift Ship, Space Defender</li>
-          <li>Poker Face for pass-the-phone fun</li>
-          <li>Built-in break reminders and a safety note before every game</li>
-        </ul>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">🌿</span>
-        <h3>Relax</h3>
-        <p>Short, quiet breathing sessions with a glowing ring that fills and empties with your breath, a soft face grid, and gentle bells instead of beeps.</p>
-        <ul>
-          <li>One-Minute Reset, Box Reset, Long Exhale Unwind, Evening Wind-Down</li>
-          <li>Face Relax walks through each part of your face</li>
-          <li>Coach as voice, text bubbles, or silent — your choice</li>
-        </ul>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">🙂</span>
-        <h3>Guided Expression Practice</h3>
-        <p>Gentle smiles, brow lifts, jaw and cheek movements. A short warm-up each session follows your range. Golden counts each rep after a short hold, and tells you when to rest.</p>
-        <ul>
-          <li>32 ready-made programs and a full movement library</li>
-          <li>Build your own routines</li>
-          <li>Week view, streaks, and a yearly practice grid</li>
-        </ul>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">φ</span>
-        <h3>Golden Score</h3>
-        <p>Five poses in ordinary light, about a minute. See how close five proportions sit to 1.618, as your Golden Score, right on the scan screen. It is not a beauty rank, and it isn't saved. Each scan stands on its own.</p>
-        <ul>
-          <li>Shown live on the scan screen</li>
-          <li>Held in memory only while Golden stays open</li>
-          <li>The app keeps only the time of day you scanned, with no numbers</li>
-        </ul>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">✨</span>
-        <h3>On-Device AI Coach</h3>
-        <p>Exercise lines are recorded clips that play on this iPhone. With Apple Intelligence on, Apple's on-device model can word other screens, such as game recaps. It never sees your camera picture or face data. Golden does not use cloud AI.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">📱</span>
-        <h3>Home-Screen Widget</h3>
-        <p>Small, medium, and large widgets. The small one shows what's up next; the others give you one-tap Scan, Exercise, and Relax buttons. Labels only — never your face or your numbers.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">👨‍👩‍👧</span>
-        <h3>People</h3>
-        <p>Add family members on the same iPhone. Each person keeps their own exercise and game history. No face data is stored for anyone.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-card-icon">🗣️</span>
-        <h3>Voices &amp; Languages</h3>
-        <p>The coach speaks with recorded voices on this iPhone. Choose voice, word bubbles, or silence. English and Korean.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="deep-section">
-    <div class="deep-inner">
-      <div class="deep-text">
-        <div class="section-label">Play</div>
-        <h2 class="section-title">Your face is the controller.</h2>
-        <p class="section-body">Every game is original and built around a few simple face moves. Play seated, move gently, and take breaks. Golden reminds you.</p>
-        <ul class="deep-list">
-          <li><div class="deep-list-icon">🧱</div><div class="deep-list-text"><strong>Brick Bounce</strong><span>Steer the paddle with your head. Red bricks give lasers you fire with your brows, green bricks split the ball, blue bricks let the paddle hold it.</span></div></li>
-          <li><div class="deep-list-icon">🕊️</div><div class="deep-list-text"><strong>Brow Flight</strong><span>Lift a paper crane with your brows.</span></div></li>
-          <li><div class="deep-list-icon">🚀</div><div class="deep-list-text"><strong>Jaw Blaster</strong><span>Open your mouth to fire at drifting space jellies; pucker for a shield.</span></div></li>
-          <li><div class="deep-list-icon">🃏</div><div class="deep-list-text"><strong>Poker Face</strong><span>Bad jokes and strange thoughts. Don't crack.</span></div></li>
-        </ul>
-      </div>
-      <div class="deep-visual">
-        <div class="stat-card"><span class="stat-num">15</span><div class="stat-label">Original face games</div></div>
-        <div class="stat-row">
-          <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Photos or video saved</div></div>
-          <div class="stat-card"><span class="stat-num">0</span><div class="stat-label">Servers</div></div>
-        </div>
-        <div class="stat-card"><span class="stat-num">20 min</span><div class="stat-label">Play, then a friendly break reminder</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="deep-section alt">
-    <div class="deep-inner reverse">
-      <div class="deep-text">
-        <div class="section-label">Relax &amp; Practice</div>
-        <h2 class="section-title">Five quiet minutes, any time.</h2>
-        <p class="section-body">A calm corner of the app for breathing and gentle face movement. Nothing is scored.</p>
-        <ul class="deep-list">
-          <li><div class="deep-list-icon">⭕</div><div class="deep-list-text"><strong>Glowing breath ring</strong><span>Fills as you breathe in, empties as you breathe out, with your face grid softly in view.</span></div></li>
-          <li><div class="deep-list-icon">🔔</div><div class="deep-list-text"><strong>Soft bells</strong><span>A singing bowl and chimes mark each phase. Turn them off any time.</span></div></li>
-          <li><div class="deep-list-icon">💬</div><div class="deep-list-text"><strong>Your kind of coach</strong><span>Voice, text bubbles, or silent.</span></div></li>
-          <li><div class="deep-list-icon">📅</div><div class="deep-list-text"><strong>Programs</strong><span>Pick a goal, tap Start, and Golden lines up each day's session.</span></div></li>
-        </ul>
-      </div>
-      <div class="deep-visual">
-        <div class="stat-card"><span class="stat-num">8</span><div class="stat-label">Relax sessions, from 60 seconds</div></div>
-        <div class="stat-row">
-          <div class="stat-card"><span class="stat-num">32</span><div class="stat-label">Practice programs</div></div>
-          <div class="stat-card"><span class="stat-num">3</span><div class="stat-label">Coach modes</div></div>
-        </div>
-        <div class="widget-row">
-          <img src="kphi/kphi-widget-medium.png" alt="Golden medium widget" style="width: 100%; max-width: 420px;">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="callout-section">
-    <div class="callout-inner">
-      <span class="section-label">About the Golden Score</span>
-      <div class="callout-quote">
-        The Golden Score compares five proportions with 1.618. It is not a beauty score, and it is not a rank.
-      </div>
-      <p class="callout-sub">
-        Golden measures the skin surface, not bone. It is a personal measurement, practice, relaxation, and entertainment app. It is not a medical device, and it does not promise any change to your face or health.
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Real-Time Face Exercise Trainer</p>
+      <h1>Golden</h1>
+      <p class="tagline">Let's get golden.</p>
+      <p class="lede">
+        Golden follows your face in real time, counts your reps, and coaches you through 32 guided programs.
+        A five-angle Golden Score, Face Relax, and mini-games are here when you want them.
       </p>
-    </div>
-  </section>
-
-  <section class="mission">
-    <div class="mission-content">
-      <h2>Built to be playful, and private.</h2>
-      <p>The camera, the measurements, and the coach all run on your iPhone. No face data is stored.</p>
-      <div class="developer-note">
-        <h3>Camera Notice</h3>
-        <p>Before the camera first turns on, each person sees a short notice: the camera reads your face live, nothing about your face is saved, and you can turn camera features off in Settings › Camera.</p>
-        <p>Read the full <a href="kphi-privacy.html" style="color: var(--accent-blue);">Golden Privacy Policy</a> and <a href="kphi-terms.html" style="color: var(--accent-blue);">Golden Terms of Use</a>.</p>
+      <div class="badges">
+        <span class="badge">Real-time tracking</span>
+        <span class="badge">32 programs</span>
+        <span class="badge">Recorded coach</span>
+        <span class="badge">On your iPhone</span>
+        <span class="badge">English &amp; 한국어</span>
       </div>
-      <p class="note-small">Requires an iPhone with Face ID (TrueDepth camera). Exercise coaching uses recorded lines on this iPhone. For ages 13 and up. Under 18, ask a parent first.</p>
-    </div>
-  </section>
+      <p><span class="store-pill">Coming to the App Store</span></p>
+      <img class="hero-art" src="golden/hero_trio.png" width="1600" height="900" alt="Three Golden screens: a five-angle scan, a lip-pucker exercise, and Face Relax.">
+    </section>
+
+    <section class="feature">
+      <div class="feature-copy">
+        <p class="feature-kicker">01 · Trainer</p>
+        <h2>A coach that keeps up with the move.</h2>
+        <p>
+          Pick an exercise. Golden follows your face in real time, counts each rep, and plays a recorded cue when it is time to go on.
+          The voice is Amy or Brian. You can switch to word bubbles, or turn the voice off.
+        </p>
+      </div>
+      <div class="feature-visual">
+        <img src="golden/feature_01_coach.png" width="720" height="1400" alt="Lip pucker exercise with the cue Pucker gently.">
+      </div>
+    </section>
+
+    <section class="feature reverse">
+      <div class="feature-visual">
+        <img src="golden/feature_05_programs.png" width="720" height="1400" alt="Day 2 of the Meet Your Face program.">
+      </div>
+      <div class="feature-copy">
+        <p class="feature-kicker">02 · Programs</p>
+        <h2>Thirty-two guided programs.</h2>
+        <p>
+          Start with a first week, such as Meet Your Face, or follow a plan day by day.
+          Each day lines up the moves. You can also build a routine of your own.
+        </p>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="feature-copy">
+        <p class="feature-kicker">03 · Today</p>
+        <h2>Reps, counted by area.</h2>
+        <p>
+          Today shows how many reps you finished in each area, and which area is ready for another turn.
+          Those counts stay on this iPhone with your practice record.
+        </p>
+      </div>
+      <div class="feature-visual">
+        <img src="golden/feature_03_stats.png" width="720" height="1400" alt="Today, with practice counts for forehead, brows, eyes, cheeks, mouth, and jaw.">
+      </div>
+    </section>
+
+    <section class="feature reverse">
+      <div class="feature-visual">
+        <img src="golden/feature_02_scan.png" width="720" height="1400" alt="Golden Score scan, step 1 of 5, centered.">
+      </div>
+      <div class="feature-copy">
+        <p class="feature-kicker">04 · Golden Score</p>
+        <h2>Five angles. One Golden Score.</h2>
+        <p>
+          A short scan in ordinary light compares five proportions with 1.618.
+          You get a Golden Score, just for fun. It is not a beauty rank, and each scan stands on its own.
+        </p>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="feature-copy">
+        <p class="feature-kicker">05 · Face Relax</p>
+        <h2>A quiet pause, one area at a time.</h2>
+        <p>
+          Face Relax keeps time with a gold breath ring.
+          Follow the cue for one area, then the next. Voice, word bubbles, or silence.
+        </p>
+      </div>
+      <div class="feature-visual">
+        <img src="golden/feature_04_relax.png" width="720" height="1400" alt="Face Relax with a gold breath ring.">
+      </div>
+    </section>
+
+    <section class="feature reverse">
+      <div class="feature-visual">
+        <img src="golden/feature_06_game.png" width="720" height="1400" alt="Brick Bounce, one of the mini-games.">
+      </div>
+      <div class="feature-copy">
+        <p class="feature-kicker">06 · Mini-games</p>
+        <h2>A fun extra, when you want a break.</h2>
+        <p>
+          Fifteen short games sit beside the trainer. The one here is Brick Bounce: steer with your head, and the colored bricks hold powers.
+          Brow Flight lifts a paper crane with your brows.
+        </p>
+        <div class="game-list">
+          <span>Brow Flight</span>
+          <span>Brick Bounce</span>
+          <span>Act It Out</span>
+          <span>Safe Cracker</span>
+          <span>Drift Ship</span>
+          <span>Boss Battle</span>
+          <span>Block Drop</span>
+          <span>Tightrope</span>
+          <span>Poker Face</span>
+          <span>Paddle Rally</span>
+          <span>Face Speedrun</span>
+          <span>Space Defender</span>
+          <span>Jaw Blaster</span>
+          <span>Road Hopper</span>
+          <span>Goalie</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="also" aria-label="Also in Golden">
+      <article>
+        <h3>A gold face on Home</h3>
+        <p>It greets you and points you toward the next session.</p>
+      </article>
+      <article>
+        <h3>Amy or Brian</h3>
+        <p>Exercise lines are recorded clips on this iPhone. The coach does not write a new sentence for each rep.</p>
+      </article>
+      <article>
+        <h3>People on one iPhone</h3>
+        <p>Each person keeps their own practice counts and game scores.</p>
+      </article>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 2026 CommonLogix LLC. All rights reserved.</p>
-    <p style="margin-top: 10px;">
-      <a href="index.html">CommonLogix</a> •
-      <a href="support.html">Support</a> •
-      <a href="kphi-privacy.html">Golden Privacy</a> •
-      <a href="kphi-terms.html">Golden Terms</a>
-    </p>
+    <nav aria-label="Golden policies">
+      <a href="kphi-support.html">Support</a>
+      <a href="kphi-privacy.html">Privacy Policy</a>
+      <a href="kphi-terms.html">Terms of Use</a>
+      <a href="index.html">CommonLogix</a>
+    </nav>
+    <p>© 2026 CommonLogix LLC. Golden: Face Exercise Trainer. For ages 13 and up.</p>
   </footer>
-
 </body>
 </html>
