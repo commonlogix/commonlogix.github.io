@@ -3,24 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golden: Face Exercise Trainer</title>
-  <meta name="description" content="Instead of a video you watch and copy, Golden stays in the set with you. It follows every rep and coaches you through 32 face exercise programs. Let's get golden.">
+  <title>Golden: Real-Time Face Exercise &amp; Face Yoga Trainer for iPhone</title>
+  <meta name="description" content="Golden is a real-time face exercise trainer and face yoga app for iPhone. It follows your face, counts your reps, and coaches you through 32 programs.">
   <link rel="canonical" href="https://commonlogix.com/golden.html">
   <link rel="icon" href="golden/app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CommonLogix">
-  <meta property="og:title" content="Golden: Face Exercise Trainer">
-  <meta property="og:description" content="Instead of a video you watch and copy, Golden stays in the set with you. It follows every rep and coaches you through 32 face exercise programs. Let's get golden.">
+  <meta property="og:title" content="Golden: A Face Trainer That Actually Sees You">
+  <meta property="og:description" content="Stop copying videos. Golden follows your face in real time, counts every rep, and coaches you through 32 guided programs. Let's get golden.">
   <meta property="og:url" content="https://commonlogix.com/golden.html">
   <meta property="og:image" content="https://commonlogix.com/golden/og_share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Golden. Real-Time Face Exercise Trainer. Let's get golden.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Golden: Face Exercise Trainer">
-  <meta name="twitter:description" content="Instead of a video you watch and copy, Golden stays in the set with you. It follows every rep and coaches you through 32 face exercise programs. Let's get golden.">
+  <meta name="twitter:title" content="Golden: A Face Trainer That Actually Sees You">
+  <meta name="twitter:description" content="Stop copying videos. Golden follows your face in real time, counts every rep, and coaches you through 32 guided programs. Let's get golden.">
   <meta name="twitter:image" content="https://commonlogix.com/golden/og_share.png">
   <meta name="twitter:image:alt" content="Golden. Real-Time Face Exercise Trainer. Let's get golden.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Golden different from face yoga videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A video plays the same way for everyone. Golden follows your face in real time, counts your reps, and coaches you through each move, so your practice keeps pace with you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which iPhones work with Golden?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Golden needs an iPhone with Face ID."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Golden save my face?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No face data is stored. Face tracking runs on your iPhone in real time, and no account is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long is a session?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As long as you like. There are quick picks like Daily 5-Minute Express and the 3-minute Desk Break, plus longer programs that build over weeks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Golden Score?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It comes from a five-angle scan that compares your proportions with the golden ratio, 1.618. You also get a Symmetry %."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,680;1,9..144,560&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750;1,6..12,400&display=swap" rel="stylesheet">
@@ -107,10 +155,41 @@
     h1 {
       font-family: Fraunces, Palatino, Georgia, serif;
       font-weight: 680;
-      font-size: clamp(56px, 9vw, 104px);
-      line-height: 0.92;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.02;
       letter-spacing: -0.03em;
-      margin: 14px 0 8px;
+      max-width: 12em;
+      margin: 14px auto 8px;
+    }
+
+    .subhead {
+      max-width: 680px;
+      margin: 18px auto 0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 22px;
+      margin-top: 28px;
+    }
+
+    .hero-actions .store-pill { margin-top: 0; }
+
+    .text-link {
+      color: var(--gold-deep);
+      font-weight: 750;
+      text-underline-offset: 3px;
+    }
+
+    .micro {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     .tagline {
@@ -201,6 +280,133 @@
 
     .feature p + p { margin-top: 12px; }
 
+    .points {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: 38rem;
+    }
+
+    .points li {
+      position: relative;
+      padding-left: 16px;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    #coach { scroll-margin-top: 76px; }
+
+    .why, .faq, .closer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 24px 28px;
+    }
+
+    .why h2, .faq h2, .closer h2 {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 680;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .why { text-align: center; }
+
+    .why h2 { max-width: 16em; margin: 0 auto; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .why article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+    }
+
+    .why h3 {
+      font-family: Fraunces, Palatino, Georgia, serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .why ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .why li + li { margin-top: 8px; }
+
+    .trust {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 4px 24px 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .faq { max-width: 760px; padding-bottom: 20px; }
+
+    .faq h2 { margin-bottom: 8px; }
+
+    .faq details {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+      text-align: left;
+    }
+
+    .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+
+    .faq summary {
+      font-weight: 750;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .faq details p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .closer {
+      text-align: center;
+      padding-top: 36px;
+      padding-bottom: 56px;
+    }
+
+    .closer h2 {
+      font-style: italic;
+      font-weight: 560;
+      color: var(--gold);
+    }
+
+    .closer p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-top: 12px;
+    }
+
     .feature-visual { justify-self: center; }
 
     .feature-visual img {
@@ -271,7 +477,9 @@
       .header-content { padding: 12px 16px; align-items: flex-start; }
       .nav-links { gap: 10px 14px; font-size: 12px; letter-spacing: 0.06em; }
       .hero { padding: 36px 16px 8px; }
-      .lede { font-size: 16px; }
+      .lede, .subhead { font-size: 16px; }
+      .why, .faq, .closer, .trust { padding-left: 16px; padding-right: 16px; }
+      .why-grid { grid-template-columns: 1fr; }
       .feature,
       .feature.reverse {
         grid-template-columns: 1fr;
@@ -302,31 +510,58 @@
   <main>
     <section class="hero">
       <p class="eyebrow">Real-Time Face Exercise Trainer</p>
-      <h1>Golden</h1>
-      <p class="tagline">Let's get golden.</p>
-      <p class="lede">
-        Instead of a video you watch and copy, Golden stays in the set with you.
-        It follows the move, counts every rep, and coaches you through 32 programs until the session is done.
-      </p>
+      <h1>A face trainer that actually sees you.</h1>
+      <p class="subhead">Golden tracks your face in 3D, counts every rep, and coaches you through 32 guided programs in real time.</p>
+      <div class="hero-actions">
+        <span class="store-pill">Coming to the App Store</span>
+        <a class="text-link" href="#coach">See how it works</a>
+      </div>
+      <p class="micro">Private by design. Runs on your iPhone. No account needed.</p>
       <div class="badges">
-        <span class="badge">Counts every rep</span>
-        <span class="badge">32 programs</span>
-        <span class="badge">Amy &amp; Brian</span>
-        <span class="badge">On your iPhone</span>
+        <span class="badge">Real-time rep counting</span>
+        <span class="badge">32 guided programs</span>
+        <span class="badge">Voice coach</span>
+        <span class="badge">Golden Ratio scan</span>
         <span class="badge">English &amp; 한국어</span>
       </div>
-      <p><span class="store-pill">Coming to the App Store</span></p>
-      <img class="hero-art" src="golden/hero_trio.png" width="1600" height="900" alt="Three Golden screens: a five-angle scan, a lip-pucker exercise, and Face Relax.">
+      <img class="hero-art" src="golden/hero_trio.png" width="1600" height="900" alt="Golden on iPhone: the real-time face coach during a lip pucker, a five-angle Golden Score scan, and Face Relax.">
     </section>
 
-    <section class="feature">
+    <section class="why" aria-label="Why Golden">
+      <p class="feature-kicker">Why Golden</p>
+      <h2>Face yoga videos can't see you. Golden can.</h2>
+      <div class="why-grid">
+        <article>
+          <h3>Videos and follow-along apps</h3>
+          <ul>
+            <li>You watch someone else and copy the move.</li>
+            <li>Nobody knows if you finished the rep.</li>
+            <li>The video keeps its own pace.</li>
+            <li>You pick what to do each day.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Golden</h3>
+          <ul>
+            <li>Your own face is on screen, traced with a gold grid that moves as you move.</li>
+            <li>Every rep is counted as you do it.</li>
+            <li>Amy or Brian keep your pace, cue the next move, and cheer you on.</li>
+            <li>32 guided programs line up each day for you.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature" id="coach">
       <div class="feature-copy">
-        <p class="feature-kicker">01 · Trainer</p>
-        <h2>A coach who stays for the whole set.</h2>
-        <p>
-          Amy or Brian is in the session with you. They name the move, keep your pace, and give you a push to finish.
-          Pick the voice you want in your corner.
-        </p>
+        <p class="feature-kicker">01 · Real-Time Coach</p>
+        <h2>Every rep counted. Every move coached.</h2>
+        <p>Pick an exercise and your face appears with a gold grid that follows every move. Golden counts each rep as you make it, and your coach calls the cue, like "Pucker gently." Amy or Brian stay with you through the set, keep the pace, and cheer you on.</p>
+        <ul class="points">
+          <li>Real-time face tracking that follows you as you move</li>
+          <li>Rep counting on every exercise</li>
+          <li>Amy or Brian coaching you through every set</li>
+        </ul>
       </div>
       <div class="feature-visual">
         <img src="golden/feature_01_coach.png" width="720" height="1400" alt="Lip pucker exercise with the cue Pucker gently.">
@@ -335,54 +570,62 @@
 
     <section class="feature reverse">
       <div class="feature-visual">
-        <img src="golden/feature_05_programs.png" width="720" height="1400" alt="Day 2 of the Meet Your Face program.">
+        <img src="golden/feature_02_scan.png" width="720" height="1400" alt="Golden Score scan, step 1 of 5, centered.">
       </div>
       <div class="feature-copy">
-        <p class="feature-kicker">02 · Programs</p>
-        <h2>Show up. The plan is already there.</h2>
-        <p>
-          Thirty-two programs, from a first week like Meet Your Face to a plan you follow day by day.
-          The moves are lined up, so the time goes to training. Or build a routine that is entirely yours.
-        </p>
+        <p class="feature-kicker">02 · Golden Ratio Scan</p>
+        <h2>Five angles. One Golden Score.</h2>
+        <p>Ever wondered how your proportions line up with the golden ratio, 1.618? Take a short scan from five angles: center, left, right, chin up, and chin down. Golden reads your proportions and reveals your Golden Score and Symmetry %.</p>
+        <ul class="points">
+          <li>Five-angle golden ratio face scan</li>
+          <li>Golden Score and Symmetry %</li>
+          <li>Guided step by step, from "Step 1 of 5 · Center"</li>
+        </ul>
       </div>
     </section>
 
     <section class="feature">
       <div class="feature-copy">
-        <p class="feature-kicker">03 · Today</p>
-        <h2>See the days you showed up.</h2>
-        <p>
-          Every rep is counted by area: forehead, brows, eyes, cheeks, mouth, and jaw.
-          Today shows what you finished, and which area is ready for another turn. That record stays on this iPhone.
-        </p>
+        <p class="feature-kicker">03 · Guided Programs</p>
+        <h2>32 programs. One clear plan for every day.</h2>
+        <p>Open Golden and today's session is ready. Start with Meet Your Face, a first week that visits every area, or choose by area: chin and neck, jaw, cheeks, eyes and brows, and more. Short on time? Try Daily 5-Minute Express or a 3-minute Desk Break. You can also build a routine of your own.</p>
+        <ul class="points">
+          <li>32 guided programs, from a first week to 30- and 60-day plans</li>
+          <li>Programs grouped by area</li>
+          <li>Build your own routine</li>
+        </ul>
       </div>
       <div class="feature-visual">
-        <img src="golden/feature_03_stats.png" width="720" height="1400" alt="Today, with practice counts for forehead, brows, eyes, cheeks, mouth, and jaw.">
+        <img src="golden/feature_05_programs.png" width="720" height="1400" alt="Day 2 of the Meet Your Face program.">
       </div>
     </section>
 
     <section class="feature reverse">
       <div class="feature-visual">
-        <img src="golden/feature_02_scan.png" width="720" height="1400" alt="Golden Score scan, step 1 of 5, centered.">
+        <img src="golden/feature_03_stats.png" width="720" height="1400" alt="Today, with practice counts for forehead, brows, eyes, cheeks, mouth, and jaw.">
       </div>
       <div class="feature-copy">
-        <p class="feature-kicker">04 · Golden Score</p>
-        <h2>Five angles. One Golden Score.</h2>
-        <p>
-          Ordinary light. Five proportions set against 1.618. A Golden Score, for the pleasure of seeing it.
-          It is not a beauty rank, and the next scan starts fresh.
-        </p>
+        <p class="feature-kicker">04 · Stats</p>
+        <h2>Watch your gold face map fill in.</h2>
+        <p>Every rep you finish lands on your gold face map, counted by area: forehead, brows, eyes, cheeks, mouth, and jaw. When one area is ready for another turn, Golden points you to it, so your week stays nicely balanced.</p>
+        <ul class="points">
+          <li>Reps counted by area</li>
+          <li>Week view with practice days checked off</li>
+          <li>A friendly nudge toward the area ready for a turn</li>
+        </ul>
       </div>
     </section>
 
     <section class="feature">
       <div class="feature-copy">
         <p class="feature-kicker">05 · Face Relax</p>
-        <h2>The minute you keep for yourself.</h2>
-        <p>
-          Face Relax slows the session down. A gold ring keeps time with your breath, one area at a time, from forehead to jaw.
-          No score. No one to beat. Just the minute.
-        </p>
+        <h2>Seven areas. One calm, glowing pause.</h2>
+        <p>Dim the lights and follow the gold breath ring. Face Relax guides you through seven areas, from your forehead and brows to your lips, tongue and jaw, and finishes with the whole face. The camera follows along and notices as each area lets go.</p>
+        <ul class="points">
+          <li>7 guided areas, ending with the whole face</li>
+          <li>A gold breath ring to keep time</li>
+          <li>A coach who walks you through each area</li>
+        </ul>
       </div>
       <div class="feature-visual">
         <img src="golden/feature_04_relax.png" width="720" height="1400" alt="Face Relax with a gold breath ring.">
@@ -394,12 +637,9 @@
         <img src="golden/feature_06_game.png" width="720" height="1400" alt="Brick Bounce, one of the mini-games.">
       </div>
       <div class="feature-copy">
-        <p class="feature-kicker">06 · Mini-games</p>
-        <h2>Practice, when you want it to feel like play.</h2>
-        <p>
-          Fifteen games live beside the trainer for the day you want a break that still asks something of you.
-          Brick Bounce answers when you lean. Brow Flight lifts a paper crane with your brows.
-        </p>
+        <p class="feature-kicker">06 · Mini-Games</p>
+        <h2>15 quick games. Play a game.</h2>
+        <p>Take a playful break with Brick Bounce, Drift Ship, Block Drop, and 12 more. In Brick Bounce, your gold face grid stays right on screen while you bounce through the bricks. In Brow Flight, a paper crane goes up with your brows.</p>
         <div class="game-list">
           <span>Brow Flight</span>
           <span>Brick Bounce</span>
@@ -433,6 +673,38 @@
         <h3>A household of practice</h3>
         <p>One iPhone. Each person keeps their own counts and their own scores.</p>
       </article>
+    </section>
+
+    <p class="trust">Face tracking on your iPhone · No face data stored · No account · English &amp; 한국어 · Made for iPhone with Face ID</p>
+
+    <section class="faq" aria-label="Questions, answered.">
+      <h2>Questions, answered.</h2>
+      <details>
+        <summary>How is Golden different from face yoga videos?</summary>
+        <p>A video plays the same way for everyone. Golden follows your face in real time, counts your reps, and coaches you through each move, so your practice keeps pace with you.</p>
+      </details>
+      <details>
+        <summary>Which iPhones work with Golden?</summary>
+        <p>Golden needs an iPhone with Face ID.</p>
+      </details>
+      <details>
+        <summary>Does Golden save my face?</summary>
+        <p>No face data is stored. Face tracking runs on your iPhone in real time, and no account is needed.</p>
+      </details>
+      <details>
+        <summary>How long is a session?</summary>
+        <p>As long as you like. There are quick picks like Daily 5-Minute Express and the 3-minute Desk Break, plus longer programs that build over weeks.</p>
+      </details>
+      <details>
+        <summary>What is the Golden Score?</summary>
+        <p>It comes from a five-angle scan that compares your proportions with the golden ratio, 1.618. You also get a Symmetry %.</p>
+      </details>
+    </section>
+
+    <section class="closer">
+      <h2>Let's get golden.</h2>
+      <p>Your real-time face exercise trainer is almost here.</p>
+      <p><span class="store-pill">Coming to the App Store</span></p>
     </section>
   </main>
 
